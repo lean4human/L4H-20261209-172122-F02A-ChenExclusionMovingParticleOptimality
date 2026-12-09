@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-172122-F02A-ChenExclusionMovingParticleOptimality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $V$ be a finite vertex set and $c\\colon V\\times V\\to\\mathbb{R}$ a symmetric nonnegative conductance function. A configuration is $\\zeta\\in\\{0,1\\}^{V}$. Write $\\zeta^{uw}$ for the configuration obtained by exchanging the occupations at $u$ and $w$, and put $\\nabla_{uw}f(\\zeta)=f(\\zeta^{uw})-f(\\zeta)$. Let $\\nu_\\alpha$ be the product Bernoulli law with occupation probability $\\alpha$ at each vertex and write $\\nu_\\alpha[g]$ for the expectation of $g$ under this law. Define\n$$\n\\mathcal{E}^{\\mathrm{el}}_c(h)=\\frac{1}{2}\\sum_{u,w\\in V}c(u,w)(h(u)-h(w))^2,\n$$\n\n$$\nC_c(x,y)=\\inf\\{\\mathcal{E}^{\\mathrm{el}}_c(h)\\mid h\\colon V\\to\\mathbb{R},\\ h(x)=1,\\ h(y)=0\\},\n$$\nand\n$$\n\\mathcal{E}^{\\mathrm{EX}}_{c,\\alpha}(f)=\\frac{1}{4}\\sum_{u,w\\in V}c(u,w)\\,\\nu_\\alpha[(\\nabla_{uw}f)^2].\n$$\nBoth sums run over ordered pairs.\n\nFor every pair of distinct vertices $x,y$ and every $0<\\alpha<1$, prove that any $k\\in\\mathbb{R}$ satisfying\n$$\n\\frac{1}{2}\\nu_\\alpha[(\\nabla_{xy}f)^2]\\le k\\,\\mathcal{E}^{\\mathrm{EX}}_{c,\\alpha}(f)\n\\qquad\\text{for every } f\\colon\\{0,1\\}^{V}\\to\\mathbb{R}\n$$\nmust satisfy $1\\le k\\,C_c(x,y)$. When $C_c(x,y)>0$, this gives $k\\ge R_{\\mathrm{eff}}(x,y)=1/C_c(x,y)$, the sharpness direction of Chen’s conjecture.",
+          "title": "Chen’s finite-graph optimality conjecture for the exclusion-process moving particle lemma",
+          "value": "The conjecture identifies the exact cost of pairwise exchange in the exclusion process with the effective resistance of the underlying electrical network whenever the effective conductance is positive."
+        },
+        "zh": {
+          "statement": "设 $V$ 为有限顶点集，$c\\colon V\\times V\\to\\mathbb{R}$ 为对称非负的电导函数。构型为 $\\zeta\\in\\{0,1\\}^{V}$。记交换 $u,w$ 两点占据状态所得的构型为 $\\zeta^{uw}$，并令 $\\nabla_{uw}f(\\zeta)=f(\\zeta^{uw})-f(\\zeta)$。记 $\\nu_\\alpha$ 为每个顶点的占据概率均为 $\\alpha$ 的乘积伯努利分布，$\\nu_\\alpha[g]$ 表示 $g$ 在该分布下的期望。定义\n$$\n\\mathcal{E}^{\\mathrm{el}}_c(h)=\\frac{1}{2}\\sum_{u,w\\in V}c(u,w)(h(u)-h(w))^2,\n$$\n\n$$\nC_c(x,y)=\\inf\\{\\mathcal{E}^{\\mathrm{el}}_c(h)\\mid h\\colon V\\to\\mathbb{R},\\ h(x)=1,\\ h(y)=0\\},\n$$\n以及\n$$\n\\mathcal{E}^{\\mathrm{EX}}_{c,\\alpha}(f)=\\frac{1}{4}\\sum_{u,w\\in V}c(u,w)\\,\\nu_\\alpha[(\\nabla_{uw}f)^2].\n$$\n两式均按有序顶点对求和。\n\n证明对任意不同顶点 $x,y$ 与任意 $0<\\alpha<1$，如果某个 $k\\in\\mathbb{R}$ 满足\n$$\n\\frac{1}{2}\\nu_\\alpha[(\\nabla_{xy}f)^2]\\le k\\,\\mathcal{E}^{\\mathrm{EX}}_{c,\\alpha}(f)\n\\qquad\\text{对所有 } f\\colon\\{0,1\\}^{V}\\to\\mathbb{R},\n$$\n则必有 $1\\le k\\,C_c(x,y)$。当 $C_c(x,y)>0$ 时，这给出 $k\\ge R_{\\mathrm{eff}}(x,y)=1/C_c(x,y)$，即陈氏猜想要求的最优常数下界。",
+          "title": "陈氏排斥过程移动粒子引理的有限图最优性猜想",
+          "value": "在有效电导为正时，该猜想把排斥过程两点交换代价的最优常数刻画为底层电网络的有效电阻。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joe P. Chen"
+        ],
+        "locator": "§1, p. 2, Eq. (1.9) and the next two paragraphs, especially “we conjecture that Theorem 1 is optimal on any finite weighted graph”. The voltage variational principle and the electrical energy are (1.4) and (1.7).",
+        "path": "README.md",
+        "prior_credit": "Joe P. Chen established the moving particle upper bound in Theorem 1 and posed the sharpness conjecture after (1.9). The target expresses the necessary lower bound on every admissible constant for distinct endpoints and interior densities.",
+        "revision": "72b589c3dcb023cd939718a5dbf9c20755833550",
+        "sha256": "94b8431a71674ee7f356a9f1144a0b3a78f1b62d7b889c46aed30b64b68c323c"
+      },
+      "state": "preparing",
+      "target_digest": "5352294f4c4469d66cd3748c64c55e01cd8ed873ade54b8b24471c9437b87154"
+    }
+  }
 }
