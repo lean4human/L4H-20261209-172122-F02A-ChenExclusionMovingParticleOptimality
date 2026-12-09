@@ -24,6 +24,30 @@
           "value": "在有效电导为正时，该猜想把排斥过程两点交换代价的最优常数刻画为底层电网络的有效电阻。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes zero conductances and disconnected networks. It requires x ≠ y and 0 < α < 1, since the exchange cost vanishes identically at coincident endpoints or at a density of zero or one.",
+        "correspondence": {
+          "conclusion": "Every admissible k satisfies 1 ≤ k C_c(x,y). Positive C_c gives the effective-resistance lower bound complementary to Chen’s Theorem 1 within its scope.",
+          "correspondence": "Equations (1.1)–(1.4) and (1.7) identify the source objects and factors. Equations (1.8)–(1.9) compare constants via a quotient, and the frozen implication states the necessary direction without dividing by the exchange cost.",
+          "definitions": "The fixed target represents symmetric nonnegative conductances, binary configurations, exchanges, product Bernoulli expectation, both ordered-pair energies and the unit-voltage infimum.",
+          "hypotheses": "The premise takes finite vertex types with decidable equality, distinct endpoints and a common interior density. It quantifies over every real observable for one arbitrary real candidate constant k.",
+          "reviewer": "site-review-us9BEnTn1napPjTHh5Ttc_FBtz9GX75Moq50dbWlWDo",
+          "scope": "The frozen obligation is finite-network sharpness for distinct endpoints and interior Bernoulli densities, with a product inequality that also expresses the zero-conductance case.",
+          "source_statement": "Chen v4, §1 page 2 after (1.9), conjectures optimality of the moving particle constant on finite weighted graphs and raises a further question on resistance spaces."
+        },
+        "dependencies": "The source definitions, upper bound and conjecture are fixed at arXiv:1606.01577v4, pages 1–2. The matched proof declaration is TrureTuring ExclusionMovingParticleOptimality.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "domains": "The configuration space is all maps from a finite vertex set to the two occupations. Potentials on vertices, observables on configurations, conductances and the comparison constant take real values.",
+        "evidence": {
+          "audit_sha256": "fa6cc3662c83fb0070ef5c0c64e170032443ccb5bc333b80512c3b62c33963ca",
+          "owner_pull_request": 1,
+          "proposal_sha256": "85cc063beb0693fac1d89b0d061c0f867d0d78fd9447e50a916e30e75984513e"
+        },
+        "nonvacuity": "The unit-voltage indicator makes the infimum feasible, and nonnegative conductances bound its feasible energies below. A single unit edge gives an admissible k = 1 for interior densities.",
+        "preparer": "site-publication-72b589c3dcb023cd939718a5dbf9c20755833550",
+        "reviewer": "site-review-us9BEnTn1napPjTHh5Ttc_FBtz9GX75Moq50dbWlWDo",
+        "source_sha256": "94b8431a71674ee7f356a9f1144a0b3a78f1b62d7b889c46aed30b64b68c323c",
+        "target_digest": "5352294f4c4469d66cd3748c64c55e01cd8ed873ade54b8b24471c9437b87154"
+      },
       "source": {
         "authors": [
           "Joe P. Chen"
@@ -34,7 +58,7 @@
         "revision": "72b589c3dcb023cd939718a5dbf9c20755833550",
         "sha256": "94b8431a71674ee7f356a9f1144a0b3a78f1b62d7b889c46aed30b64b68c323c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5352294f4c4469d66cd3748c64c55e01cd8ed873ade54b8b24471c9437b87154"
     }
   }

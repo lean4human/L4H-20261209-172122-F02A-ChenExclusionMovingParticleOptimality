@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $V$ be a finite vertex set and $c\\colon V\\times V\\to\\mathbb{R}$ a symmetric nonnegative conductance function.",
+      "id": "finite_conductance_network",
+      "lean_fragment": "def ChenMovingParticle.IsConductance {v : Type} (c : v → v → ℝ) : Prop :=\n  (∀ u w, 0 ≤ c u w) ∧ ∀ u w, c u w = c w u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A configuration is $\\zeta\\in\\{0,1\\}^{V}$. Write $\\zeta^{uw}$ for the configuration obtained by exchanging the occupations at $u$ and $w$, and put $\\nabla_{uw}f(\\zeta)=f(\\zeta^{uw})-f(\\zeta)$.",
+      "id": "binary_swap_and_gradient",
+      "lean_fragment": "def ChenMovingParticle.swap {v : Type} [DecidableEq v] (x y : v)\n    (ζ : v → Fin 2) : v → Fin 2 :=\n  ζ ∘ Equiv.swap x y\n\n/-- Change in an observable under a pairwise exchange. -/\nnoncomputable def ChenMovingParticle.grad {v : Type} [DecidableEq v] (x y : v)\n    (f : (v → Fin 2) → ℝ) (ζ : v → Fin 2) : ℝ :=\n  f (ChenMovingParticle.swap x y ζ) - f ζ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\nu_\\alpha$ be the product Bernoulli law with occupation probability $\\alpha$ at each vertex and write $\\nu_\\alpha[g]$ for the expectation of $g$ under this law.",
+      "id": "bernoulli_expectation",
+      "lean_fragment": "noncomputable def ChenMovingParticle.bernoulli {v : Type} [Fintype v]\n    (α : ℝ) (ζ : v → Fin 2) : ℝ :=\n  ∏ z, if ζ z = 1 then α else 1 - α\n\nnoncomputable def ChenMovingParticle.expect {v : Type} [Fintype v] (α : ℝ)\n    (f : (v → Fin 2) → ℝ) : ℝ := by\n  classical\n  exact dotProduct (ChenMovingParticle.bernoulli α) f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\mathcal{E}^{\\mathrm{el}}_c(h)=\\frac{1}{2}\\sum_{u,w\\in V}c(u,w)(h(u)-h(w))^2,\n$$",
+      "id": "electrical_energy",
+      "lean_fragment": "noncomputable def ChenMovingParticle.electricEnergy {v : Type} [Fintype v]\n    (c : v → v → ℝ) (h : v → ℝ) : ℝ :=\n  (1 / 2) * ∑ u, ∑ w, c u w * (h u - h w) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nC_c(x,y)=\\inf\\{\\mathcal{E}^{\\mathrm{el}}_c(h)\\mid h\\colon V\\to\\mathbb{R},\\ h(x)=1,\\ h(y)=0\\},\n$$",
+      "id": "effective_conductance",
+      "lean_fragment": "noncomputable def ChenMovingParticle.effectiveConductance {v : Type} [Fintype v]\n    (c : v → v → ℝ) (x y : v) : ℝ :=\n  sInf {e | ∃ h : v → ℝ, h x = 1 ∧ h y = 0 ∧ e = ChenMovingParticle.electricEnergy c h}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\mathcal{E}^{\\mathrm{EX}}_{c,\\alpha}(f)=\\frac{1}{4}\\sum_{u,w\\in V}c(u,w)\\,\\nu_\\alpha[(\\nabla_{uw}f)^2].\n$$\nBoth sums run over ordered pairs.",
+      "id": "exclusion_energy",
+      "lean_fragment": "noncomputable def ChenMovingParticle.exclusionEnergy {v : Type} [Fintype v] [DecidableEq v]\n    (c : v → v → ℝ) (α : ℝ) (f : (v → Fin 2) → ℝ) : ℝ :=\n  (1 / 2) * ((1 / 2) * ∑ u, ∑ w,\n    c u w * ChenMovingParticle.expect α (fun ζ => ChenMovingParticle.grad u w f ζ ^ 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of distinct vertices $x,y$ and every $0<\\alpha<1$, prove that any $k\\in\\mathbb{R}$ satisfying\n$$\n\\frac{1}{2}\\nu_\\alpha[(\\nabla_{xy}f)^2]\\le k\\,\\mathcal{E}^{\\mathrm{EX}}_{c,\\alpha}(f)\n\\qquad\\text{for every } f\\colon\\{0,1\\}^{V}\\to\\mathbb{R}\n$$\nmust satisfy $1\\le k\\,C_c(x,y)$. When $C_c(x,y)>0$, this gives $k\\ge R_{\\mathrm{eff}}(x,y)=1/C_c(x,y)$, the sharpness direction of Chen’s conjecture.",
+      "id": "admissible_constant_and_sharpness",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (v : Type) [Fintype v] [DecidableEq v] (c : v → v → ℝ),\n    ChenMovingParticle.IsConductance c →\n    ∀ x y : v, x ≠ y → ∀ α : ℝ, 0 < α → α < 1 → ∀ k : ℝ,\n      (∀ f : (v → Fin 2) → ℝ,\n        (1 / 2) * ChenMovingParticle.expect α (fun ζ => ChenMovingParticle.grad x y f ζ ^ 2) ≤\n          k * ChenMovingParticle.exclusionEnergy c α f) →\n      1 ≤ k * ChenMovingParticle.effectiveConductance c x y",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-72b589c3dcb023cd939718a5dbf9c20755833550",
+  "reading": {
+    "en": {
+      "contribution": "The formal proposition quantifies over real observables on the full binary configuration space. It expresses the lower bound by a product with the unit-voltage energy infimum, so the statement also applies when the effective conductance is zero.",
+      "credit": "Joe P. Chen posed the conjecture and proved the upper bound in Theorem 1. TrureTuring supplies the formal proof of the necessary lower bound in ExclusionMovingParticleOptimality.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "Chen asks whether effective resistance gives the least constant in the exclusion-process moving particle inequality on a finite weighted graph. The target states the necessary lower bound for every admissible constant.",
+      "statement": "Let $V$ be a finite vertex set and $c\\colon V\\times V\\to\\mathbb{R}$ a symmetric nonnegative conductance function. A configuration is $\\zeta\\in\\{0,1\\}^{V}$. Write $\\zeta^{uw}$ for the configuration obtained by exchanging the occupations at $u$ and $w$, and put $\\nabla_{uw}f(\\zeta)=f(\\zeta^{uw})-f(\\zeta)$. Let $\\nu_\\alpha$ be the product Bernoulli law with occupation probability $\\alpha$ at each vertex and write $\\nu_\\alpha[g]$ for the expectation of $g$ under this law. Define\n$$\n\\mathcal{E}^{\\mathrm{el}}_c(h)=\\frac{1}{2}\\sum_{u,w\\in V}c(u,w)(h(u)-h(w))^2,\n$$\n\n$$\nC_c(x,y)=\\inf\\{\\mathcal{E}^{\\mathrm{el}}_c(h)\\mid h\\colon V\\to\\mathbb{R},\\ h(x)=1,\\ h(y)=0\\},\n$$\nand\n$$\n\\mathcal{E}^{\\mathrm{EX}}_{c,\\alpha}(f)=\\frac{1}{4}\\sum_{u,w\\in V}c(u,w)\\,\\nu_\\alpha[(\\nabla_{uw}f)^2].\n$$\nBoth sums run over ordered pairs.\n\nFor every pair of distinct vertices $x,y$ and every $0<\\alpha<1$, prove that any $k\\in\\mathbb{R}$ satisfying\n$$\n\\frac{1}{2}\\nu_\\alpha[(\\nabla_{xy}f)^2]\\le k\\,\\mathcal{E}^{\\mathrm{EX}}_{c,\\alpha}(f)\n\\qquad\\text{for every } f\\colon\\{0,1\\}^{V}\\to\\mathbb{R}\n$$\nmust satisfy $1\\le k\\,C_c(x,y)$. When $C_c(x,y)>0$, this gives $k\\ge R_{\\mathrm{eff}}(x,y)=1/C_c(x,y)$, the sharpness direction of Chen’s conjecture.",
+      "title": "Chen’s finite-graph optimality conjecture for the exclusion-process moving particle lemma"
+    },
+    "zh": {
+      "contribution": "形式命题量化二元构型空间上所有实值可观测函数，以可行常数与单位电压能量下确界之积表达下界，因而也适用于有效电导为零的情形。",
+      "credit": "Joe P. Chen 在式 (1.9) 后提出猜想，并在定理 1 证明上界。必要下界的形式化证明由 TrureTuring 固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 中的 ExclusionMovingParticleOptimality.result 提供。",
+      "motivation": "陈氏论文问有限加权图上排斥过程移动粒子不等式的最小常数是否等于有效电阻。冻结命题刻画每个可行常数必须满足的下界。",
+      "statement": "设 $V$ 为有限顶点集，$c\\colon V\\times V\\to\\mathbb{R}$ 为对称非负的电导函数。构型为 $\\zeta\\in\\{0,1\\}^{V}$。记交换 $u,w$ 两点占据状态所得的构型为 $\\zeta^{uw}$，并令 $\\nabla_{uw}f(\\zeta)=f(\\zeta^{uw})-f(\\zeta)$。记 $\\nu_\\alpha$ 为每个顶点的占据概率均为 $\\alpha$ 的乘积伯努利分布，$\\nu_\\alpha[g]$ 表示 $g$ 在该分布下的期望。定义\n$$\n\\mathcal{E}^{\\mathrm{el}}_c(h)=\\frac{1}{2}\\sum_{u,w\\in V}c(u,w)(h(u)-h(w))^2,\n$$\n\n$$\nC_c(x,y)=\\inf\\{\\mathcal{E}^{\\mathrm{el}}_c(h)\\mid h\\colon V\\to\\mathbb{R},\\ h(x)=1,\\ h(y)=0\\},\n$$\n以及\n$$\n\\mathcal{E}^{\\mathrm{EX}}_{c,\\alpha}(f)=\\frac{1}{4}\\sum_{u,w\\in V}c(u,w)\\,\\nu_\\alpha[(\\nabla_{uw}f)^2].\n$$\n两式均按有序顶点对求和。\n\n证明对任意不同顶点 $x,y$ 与任意 $0<\\alpha<1$，如果某个 $k\\in\\mathbb{R}$ 满足\n$$\n\\frac{1}{2}\\nu_\\alpha[(\\nabla_{xy}f)^2]\\le k\\,\\mathcal{E}^{\\mathrm{EX}}_{c,\\alpha}(f)\n\\qquad\\text{对所有 } f\\colon\\{0,1\\}^{V}\\to\\mathbb{R},\n$$\n则必有 $1\\le k\\,C_c(x,y)$。当 $C_c(x,y)>0$ 时，这给出 $k\\ge R_{\\mathrm{eff}}(x,y)=1/C_c(x,y)$，即陈氏猜想要求的最优常数下界。",
+      "title": "陈氏排斥过程移动粒子引理的有限图最优性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-172122-F02A-ChenExclusionMovingParticleOptimality",
+  "review_scope": {
+    "boundary_cases": "The target includes zero conductances and disconnected networks. It requires x ≠ y and 0 < α < 1, since the exchange cost vanishes identically at coincident endpoints or at a density of zero or one.",
+    "correspondence": {
+      "conclusion": "Every admissible k satisfies 1 ≤ k C_c(x,y). Positive C_c gives the effective-resistance lower bound complementary to Chen’s Theorem 1 within its scope.",
+      "correspondence": "Equations (1.1)–(1.4) and (1.7) identify the source objects and factors. Equations (1.8)–(1.9) compare constants via a quotient, and the frozen implication states the necessary direction without dividing by the exchange cost.",
+      "definitions": "The fixed target represents symmetric nonnegative conductances, binary configurations, exchanges, product Bernoulli expectation, both ordered-pair energies and the unit-voltage infimum.",
+      "hypotheses": "The premise takes finite vertex types with decidable equality, distinct endpoints and a common interior density. It quantifies over every real observable for one arbitrary real candidate constant k.",
+      "reviewer": "site-review-us9BEnTn1napPjTHh5Ttc_FBtz9GX75Moq50dbWlWDo",
+      "scope": "The frozen obligation is finite-network sharpness for distinct endpoints and interior Bernoulli densities, with a product inequality that also expresses the zero-conductance case.",
+      "source_statement": "Chen v4, §1 page 2 after (1.9), conjectures optimality of the moving particle constant on finite weighted graphs and raises a further question on resistance spaces."
+    },
+    "dependencies": "The source definitions, upper bound and conjecture are fixed at arXiv:1606.01577v4, pages 1–2. The matched proof declaration is TrureTuring ExclusionMovingParticleOptimality.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "domains": "The configuration space is all maps from a finite vertex set to the two occupations. Potentials on vertices, observables on configurations, conductances and the comparison constant take real values.",
+    "nonvacuity": "The unit-voltage indicator makes the infimum feasible, and nonnegative conductances bound its feasible energies below. A single unit edge gives an admissible k = 1 for interior densities.",
+    "preparer": "site-publication-72b589c3dcb023cd939718a5dbf9c20755833550",
+    "reviewer": "site-review-us9BEnTn1napPjTHh5Ttc_FBtz9GX75Moq50dbWlWDo",
+    "source_sha256": "94b8431a71674ee7f356a9f1144a0b3a78f1b62d7b889c46aed30b64b68c323c",
+    "target_digest": "5352294f4c4469d66cd3748c64c55e01cd8ed873ade54b8b24471c9437b87154"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joe P. Chen"
+    ],
+    "locator": "§1, p. 2, Eq. (1.9) and the next two paragraphs, especially “we conjecture that Theorem 1 is optimal on any finite weighted graph”. The voltage variational principle and the electrical energy are (1.4) and (1.7).",
+    "path": "README.md",
+    "prior_credit": "Joe P. Chen established the moving particle upper bound in Theorem 1 and posed the sharpness conjecture after (1.9). The target expresses the necessary lower bound on every admissible constant for distinct endpoints and interior densities.",
+    "revision": "72b589c3dcb023cd939718a5dbf9c20755833550",
+    "sha256": "94b8431a71674ee7f356a9f1144a0b3a78f1b62d7b889c46aed30b64b68c323c"
+  },
+  "source_digest": "94b8431a71674ee7f356a9f1144a0b3a78f1b62d7b889c46aed30b64b68c323c",
+  "sources": {
+    "README.md": {
+      "sha256": "94b8431a71674ee7f356a9f1144a0b3a78f1b62d7b889c46aed30b64b68c323c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\n/-- Symmetric nonnegative weights represent conductances. -/\ndef ChenMovingParticle.IsConductance {v : Type} (c : v → v → ℝ) : Prop :=\n  (∀ u w, 0 ≤ c u w) ∧ ∀ u w, c u w = c w u\n\n/-- Exchange the occupations at two vertices. -/\ndef ChenMovingParticle.swap {v : Type} [DecidableEq v] (x y : v)\n    (ζ : v → Fin 2) : v → Fin 2 :=\n  ζ ∘ Equiv.swap x y\n\n/-- Change in an observable under a pairwise exchange. -/\nnoncomputable def ChenMovingParticle.grad {v : Type} [DecidableEq v] (x y : v)\n    (f : (v → Fin 2) → ℝ) (ζ : v → Fin 2) : ℝ :=\n  f (ChenMovingParticle.swap x y ζ) - f ζ\n\n/-- Probability mass under the product Bernoulli law with common density. -/\nnoncomputable def ChenMovingParticle.bernoulli {v : Type} [Fintype v]\n    (α : ℝ) (ζ : v → Fin 2) : ℝ :=\n  ∏ z, if ζ z = 1 then α else 1 - α\n\nnoncomputable def ChenMovingParticle.expect {v : Type} [Fintype v] (α : ℝ)\n    (f : (v → Fin 2) → ℝ) : ℝ := by\n  classical\n  exact dotProduct (ChenMovingParticle.bernoulli α) f\n\n/-- The edge-based exclusion Dirichlet energy written as an ordered-pair sum. -/\nnoncomputable def ChenMovingParticle.exclusionEnergy {v : Type} [Fintype v] [DecidableEq v]\n    (c : v → v → ℝ) (α : ℝ) (f : (v → Fin 2) → ℝ) : ℝ :=\n  (1 / 2) * ((1 / 2) * ∑ u, ∑ w,\n    c u w * ChenMovingParticle.expect α (fun ζ => ChenMovingParticle.grad u w f ζ ^ 2))\n\n/-- The electrical Dirichlet energy written as an ordered-pair sum. -/\nnoncomputable def ChenMovingParticle.electricEnergy {v : Type} [Fintype v]\n    (c : v → v → ℝ) (h : v → ℝ) : ℝ :=\n  (1 / 2) * ∑ u, ∑ w, c u w * (h u - h w) ^ 2\n\n/-- Effective conductance from potentials with unit voltage drop. -/\nnoncomputable def ChenMovingParticle.effectiveConductance {v : Type} [Fintype v]\n    (c : v → v → ℝ) (x y : v) : ℝ :=\n  sInf {e | ∃ h : v → ℝ, h x = 1 ∧ h y = 0 ∧ e = ChenMovingParticle.electricEnergy c h}\n\n/-- The sharpness direction of Chen's finite-graph moving particle conjecture. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (v : Type) [Fintype v] [DecidableEq v] (c : v → v → ℝ),\n    ChenMovingParticle.IsConductance c →\n    ∀ x y : v, x ≠ y → ∀ α : ℝ, 0 < α → α < 1 → ∀ k : ℝ,\n      (∀ f : (v → Fin 2) → ℝ,\n        (1 / 2) * ChenMovingParticle.expect α (fun ζ => ChenMovingParticle.grad x y f ζ ^ 2) ≤\n          k * ChenMovingParticle.exclusionEnergy c α f) →\n      1 ≤ k * ChenMovingParticle.effectiveConductance c x y\n",
+    "state": "preparing",
+    "target_digest": "5352294f4c4469d66cd3748c64c55e01cd8ed873ade54b8b24471c9437b87154"
+  },
+  "target_id": "proposition"
+}
