@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero weights are allowed. Diagonal weights yield zero contributions to both energies, and the target allows several positive-conductance components.",
+      "clause": "finite_conductance_network",
+      "conclusion": "An undirected weighted graph gives these weights by extending them by zero off the edges. Every symmetric nonnegative matrix represents the same finite-network data up to that convention.",
+      "definitions": "The weight function has type v → v → ℝ. Its two conjuncts encode nonnegativity and symmetry exactly as stated in the manuscript.",
+      "dependencies": "Chen v4 page 1, §1 before (1.1), fixes the undirected graph and nonnegative conductances. Frozen Target lines 46–49 bind the network and endpoints.",
+      "hypotheses": "Fintype supplies the finite vertex space. DecidableEq allows the later pairwise exchange and can be supplied on any finite vertex set.",
+      "nonvacuity": "For example a two-vertex network with a positive weight on its single undirected edge satisfies the weight conditions and admits distinct endpoints.",
+      "quantifiers": "The outer target binders range over each finite vertex type and all real weights on pairs of its vertices. The predicate tests every ordered pair.",
+      "scope_and_credit": "Chen states Theorem 1 in the connected graph setting. The frozen sharpness implication includes disconnected finite networks through the conductance formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the two indices coincide, the swap fixes the configuration and the gradient vanishes. The target requires distinct endpoints for the lower bound.",
+      "clause": "binary_swap_and_gradient",
+      "conclusion": "The term squared in the expectation is the gradient defined in the manuscript, evaluated on the specified pair and the current configuration.",
+      "definitions": "Fin 2 represents the occupations zero and one. Precomposing the configuration with Equiv.swap exchanges the two coordinates, and grad subtracts the original value from the exchanged value.",
+      "dependencies": "Chen v4 page 1, (1.1) and the two displays immediately below it, supply the state space, exchange convention and gradient.",
+      "hypotheses": "Decidable equality supplies the transposition on vertices. The observable takes the full configuration as its input throughout the target.",
+      "nonvacuity": "Distinct endpoints permit configurations with different occupations, and a coordinate observable distinguishes such a configuration from its swap.",
+      "quantifiers": "The swap and gradient are defined at each binary configuration and pair of vertices for any real-valued configuration observable.",
+      "scope_and_credit": "The domain for the exchange functional follows (1.1), (1.2) and Theorem 1. The displays (1.8) and (1.9) print f on V, although their numerator and denominator involve configuration observables.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The masses are defined at α equal to zero and one, where the supported configuration is constant. The sharpness implication takes interior densities.",
+      "clause": "bernoulli_expectation",
+      "conclusion": "The expectation in the frozen manuscript denotes integration against the constant-density product distribution, implemented here as a finite weighted sum.",
+      "definitions": "The mass of a configuration is the product of α at occupied sites and 1 − α at vacant sites. The dot product with observable values sums exactly these weighted terms.",
+      "dependencies": "Chen v4 page 1 defines ν_α by its product Bernoulli law and common marginals before (1.2), and explains the bracket expectation below (1.2).",
+      "hypotheses": "The outer proposition assumes 0 < α and α < 1. The same α appears in the endpoint exchange cost and the exclusion energy.",
+      "nonvacuity": "Interior densities give positive mass to every binary configuration, including ones whose occupations differ at the specified distinct vertices.",
+      "quantifiers": "A fixed common density α applies at every vertex. The finite expectation sums over all binary configurations for each real-valued function.",
+      "scope_and_credit": "The target uses Chen’s product measure. A uniform fixed-particle-number ensemble would require its own corresponding statement and is outside this proof obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs with zero weight contribute zero, and diagonal pairs contribute zero even if the diagonal weight is positive.",
+      "clause": "electrical_energy",
+      "conclusion": "The Lean energy has the same one-half factor, conductance function, subtraction order and square as the frozen display.",
+      "definitions": "The factor one half converts the double sum of symmetric weights times squared potential differences into the source sum over undirected edges.",
+      "dependencies": "Chen v4 page 2, equation (1.7) and the following explanation, explicitly use an edge sum. The frozen ordered-pair convention converts that sum as above.",
+      "hypotheses": "Symmetry pairs equal contributions for reversed endpoints. Nonnegative conductances give nonnegative electrical energy for every potential.",
+      "nonvacuity": "For a unit weight on the single edge between two vertices with potentials one and zero, the two ordered terms give total electrical energy one.",
+      "quantifiers": "For every real potential h on the finite vertex space, both vertex indices in the electrical sum range over the whole space.",
+      "scope_and_credit": "This clause formalizes the electrical Dirichlet energy used in the variational characterization of effective resistance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When effective conductance vanishes, the stated conclusion still makes sense as a real inequality. Its implication rules out a finite constant satisfying the premise.",
+      "clause": "effective_conductance",
+      "conclusion": "Chen’s equation (1.4) identifies this infimum with reciprocal effective resistance in the positive-conductance setting. The target uses the infimum itself.",
+      "definitions": "The set in sInf is the image of the unit-voltage feasible potentials under electricEnergy. It expresses the displayed infimum directly.",
+      "dependencies": "Chen v4 page 2 uses h(x) = 1 and h(y) = 0 in (1.4), with the same electrical energy as (1.7). Frozen Target lines 41–43 use those exact values.",
+      "hypotheses": "Distinct vertices allow the simultaneous boundary conditions. Nonnegative weights make zero a lower bound of the feasible energies.",
+      "nonvacuity": "The indicator potential of x is feasible for any distinct x and y. Together with the lower bound zero, this makes the real infimum well defined.",
+      "quantifiers": "The infimum ranges over exactly the energies of all real potentials on v with value one at x and value zero at y.",
+      "scope_and_credit": "The proof obligation concerns the infimum and its lower bound. Attainment of the infimum and classification of its minimizers are separate assertions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Loops yield zero swap gradient. A zero off-diagonal weight contributes zero, allowing weights on all pairs while retaining the source edge convention.",
+      "clause": "exclusion_energy",
+      "conclusion": "These two factors give one quarter of the ordered-pair sum, exactly the exclusion energy used on the right of the frozen inequality.",
+      "definitions": "The inner one-half factor removes double counting, and the outer one-half factor comes from the source exclusion Dirichlet form.",
+      "dependencies": "Chen v4 page 1, equation (1.2), gives the factor one half on the undirected-edge sum. Frozen Target lines 30–33 expand that into the ordered-pair sum.",
+      "hypotheses": "The pair weights are symmetric and nonnegative. The reversed pair has the same configuration transposition and squared gradient.",
+      "nonvacuity": "A positive-weight edge with a coordinate observable and interior density has positive exclusion energy because configurations with differing occupations occur with positive probability.",
+      "quantifiers": "For each real-valued configuration observable and common density, each ordered pair contributes the expectation of its squared gradient.",
+      "scope_and_credit": "This clause credits Chen for the exclusion energy normalization and preserves the same density in this energy and the left-hand exchange cost.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distinct endpoints and interior densities exclude the forced zero exchange cost for coincident endpoints or constant density-boundary configurations. At C_c = 0 there can be no finite admissible k.",
+      "clause": "admissible_constant_and_sharpness",
+      "conclusion": "The consequent is 1 ≤ k C_c(x,y). For positive C_c, division by it yields k ≥ 1/C_c = R_eff. Chen’s Theorem 1 supplies the upper bound under its hypotheses.",
+      "definitions": "The cost is one half of the expected squared swap gradient. The upper comparison uses k times exclusionEnergy, and the conclusion multiplies k by the unit-voltage infimum.",
+      "dependencies": "Chen v4 page 2, (1.8), (1.9) and the following finite-graph conjecture, give the sharpness question. The quotient uses nonzero exchange cost, while the target formulates admissibility for all observables.",
+      "hypotheses": "The visible assumptions at README line 32 agree with the Lean binders, including the allowance of zero conductances and the full observation space under one product law.",
+      "nonvacuity": "On a two-vertex graph with a single unit conductance and interior density, both costs coincide for each observable, so k = 1 satisfies the premise and gives equality in the conclusion.",
+      "quantifiers": "The binders range over all finite v, symmetric nonnegative c, distinct x and y, interior α and real k. A fixed k must satisfy the inequality for every real observable.",
+      "scope_and_credit": "Joe P. Chen posed the conjecture and proved the upper bound. The pinned TrureTuring result proves this finite-network necessary lower bound. The resistance-space clause and classification of equality observables are distinct questions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "85cc063beb0693fac1d89b0d061c0f867d0d78fd9447e50a916e30e75984513e",
+  "repository": "lean4human/L4H-20261209-172122-F02A-ChenExclusionMovingParticleOptimality",
+  "reviewer_operation": "site-review-us9BEnTn1napPjTHh5Ttc_FBtz9GX75Moq50dbWlWDo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The verbatim frozen manuscript clauses cover the finite conductance network, binary swap and gradient, product Bernoulli expectation, both energy normalizations, unit-voltage conductance and the universal admissibility implication. The assumption paragraph confirms symmetry, nonnegativity, distinct endpoints and interior density. The subsidiary reciprocal claim is conditional on positive effective conductance and follows from (1.4). Chen’s Theorem 1 supplies the upper bound in the paper’s setting. The frozen proposition and upstream claim give the necessary lower bound for the finite-network clause of the conjecture.",
+  "source_digest": "94b8431a71674ee7f356a9f1144a0b3a78f1b62d7b889c46aed30b64b68c323c",
+  "target_id": "proposition"
+}
